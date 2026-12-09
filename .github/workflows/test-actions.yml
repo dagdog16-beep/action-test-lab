@@ -1,0 +1,59 @@
+name: Action Test Lab
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  rac-clean:
+    name: RAC on a clean project (expect PASS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        uses: dagdog16-beep/realaicodecheck@v1
+        with:
+          path: fixtures/clean
+      - if: always()
+        run: echo "RAC clean verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
+
+  rac-cheat:
+    name: RAC on a cheating project (expect BLOCKED)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        continue-on-error: true
+        uses: dagdog16-beep/realaicodecheck@v1
+        with:
+          path: fixtures/cheat
+      - if: always()
+        run: echo "RAC cheat verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
+
+  atf-clean:
+    name: ATF on clean Arabic docs (expect CLEAN)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        uses: dagdog16-beep/arabic-text-fixer@v1
+        with:
+          files: "fixtures/docs-clean/**/*.md"
+          mode: check
+      - if: always()
+        run: echo "ATF clean verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
+
+  atf-dirty:
+    name: ATF on broken Arabic docs (expect NEEDS-FIX)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        continue-on-error: true
+        uses: dagdog16-beep/arabic-text-fixer@v1
+        with:
+          files: "fixtures/docs-dirty/**/*.md"
+          mode: check
+      - if: always()
+        run: echo "ATF dirty verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
