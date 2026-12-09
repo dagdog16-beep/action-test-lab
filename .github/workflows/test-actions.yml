@@ -16,7 +16,8 @@ jobs:
         with:
           path: fixtures/clean
       - if: always()
-        run: echo "RAC clean verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "RAC clean verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
 
   rac-cheat:
     name: RAC on a cheating project (expect BLOCKED)
@@ -29,7 +30,8 @@ jobs:
         with:
           path: fixtures/cheat
       - if: always()
-        run: echo "RAC cheat verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "RAC cheat verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
 
   atf-clean:
     name: ATF on clean Arabic docs (expect CLEAN)
@@ -42,7 +44,8 @@ jobs:
           files: "fixtures/docs-clean/**/*.md"
           mode: check
       - if: always()
-        run: echo "ATF clean verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "ATF clean verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
 
   atf-dirty:
     name: ATF on broken Arabic docs (expect NEEDS-FIX)
@@ -56,4 +59,5 @@ jobs:
           files: "fixtures/docs-dirty/**/*.md"
           mode: check
       - if: always()
-        run: echo "ATF dirty verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "ATF dirty verdict: ${{ steps.gate.outputs.verdict }}" >> "$GITHUB_STEP_SUMMARY"
